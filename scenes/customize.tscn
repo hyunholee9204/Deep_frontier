@@ -1,0 +1,218 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/customize.gd" id="1_custom"]
+[ext_resource type="Script" path="res://scripts/objects/character_look.gd" id="2_look"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+colors = PackedColorArray(0.08, 0.08, 0.16, 1, 0.22, 0.15, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 8
+height = 512
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preview"]
+bg_color = Color(0.5, 0.72, 0.9, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.32, 0.18, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Customize" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_custom")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -320.0
+offset_right = 480.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="Label" parent="Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.1, 0.02, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 40
+text = "캐릭터 만들기"
+horizontal_alignment = 1
+
+[node name="Main" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PreviewPanel" type="PanelContainer" parent="Layout/Main"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview")
+
+[node name="VBox" type="VBoxContainer" parent="Layout/Main/PreviewPanel"]
+layout_mode = 2
+
+[node name="PreviewName" type="Label" parent="Layout/Main/PreviewPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "광부"
+horizontal_alignment = 1
+
+[node name="PreviewArea" type="Control" parent="Layout/Main/PreviewPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PreviewLook" type="Node2D" parent="Layout/Main/PreviewPanel/VBox/PreviewArea"]
+unique_name_in_owner = true
+script = ExtResource("2_look")
+
+[node name="Grass" type="ColorRect" parent="Layout/Main/PreviewPanel/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+color = Color(0.3, 0.58, 0.28, 1)
+
+[node name="OptionsPanel" type="PanelContainer" parent="Layout/Main"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Options" type="VBoxContainer" parent="Layout/Main/OptionsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NameTitle" type="Label" parent="Layout/Main/OptionsPanel/Options"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "이름"
+
+[node name="NameEdit" type="LineEdit" parent="Layout/Main/OptionsPanel/Options"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "이름을 입력하세요 (최대 10자)"
+max_length = 10
+
+[node name="HairStyleTitle" type="Label" parent="Layout/Main/OptionsPanel/Options"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "머리 모양"
+
+[node name="HairStyleRow" type="HBoxContainer" parent="Layout/Main/OptionsPanel/Options"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HairPrev" type="Button" parent="Layout/Main/OptionsPanel/Options/HairStyleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 40)
+layout_mode = 2
+text = "◀"
+
+[node name="HairStyleLabel" type="Label" parent="Layout/Main/OptionsPanel/Options/HairStyleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "짧은 머리"
+horizontal_alignment = 1
+
+[node name="HairNext" type="Button" parent="Layout/Main/OptionsPanel/Options/HairStyleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 40)
+layout_mode = 2
+text = "▶"
+
+[node name="HairColorTitle" type="Label" parent="Layout/Main/OptionsPanel/Options"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "머리 색"
+
+[node name="HairColors" type="HBoxContainer" parent="Layout/Main/OptionsPanel/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SkinTitle" type="Label" parent="Layout/Main/OptionsPanel/Options"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "피부"
+
+[node name="SkinColors" type="HBoxContainer" parent="Layout/Main/OptionsPanel/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ShirtTitle" type="Label" parent="Layout/Main/OptionsPanel/Options"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "상의"
+
+[node name="ShirtColors" type="HBoxContainer" parent="Layout/Main/OptionsPanel/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PantsTitle" type="Label" parent="Layout/Main/OptionsPanel/Options"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "하의"
+
+[node name="PantsColors" type="HBoxContainer" parent="Layout/Main/OptionsPanel/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Bottom" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BackButton" type="Button" parent="Layout/Bottom"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+text = "뒤로"
+
+[node name="RandomButton" type="Button" parent="Layout/Bottom"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+text = "무작위"
+
+[node name="StartButton" type="Button" parent="Layout/Bottom"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "모험 시작"

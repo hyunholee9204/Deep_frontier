@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dungeon/dungeon.gd" id="1_dungeon"]
+[ext_resource type="Script" path="res://scripts/dungeon/dungeon_backdrop.gd" id="2_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/dungeon/fighter.gd" id="4_fighter"]
+[ext_resource type="Script" path="res://scripts/dungeon/dungeon_hud.gd" id="5_dhud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" path="res://scenes/objects/portal.tscn" id="8_portal"]
+
+[node name="Dungeon" type="Node2D"]
+script = ExtResource("1_dungeon")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 4000.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.12, 0.09, 0.07, 1)
+
+[node name="Back" type="TileMapLayer" parent="."]
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("2_backdrop")
+
+[node name="Map" type="TileMapLayer" parent="."]
+
+[node name="ExitSign" parent="." instance=ExtResource("8_portal")]
+prompt = "던전 나가기 (이번 판 전리품을 잃어요)"
+style = 2
+label_text = "마을로"
+target_scene = "res://scenes/village.tscn"
+target_spawn = "dungeon"
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+
+[node name="Monsters" type="Node2D" parent="."]
+
+[node name="Fighter" type="Node" parent="."]
+script = ExtResource("4_fighter")
+
+[node name="DungeonHud" type="CanvasLayer" parent="."]
+script = ExtResource("5_dhud")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]

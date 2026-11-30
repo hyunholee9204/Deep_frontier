@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/build_area.gd" id="1_area"]
+[ext_resource type="Script" path="res://scripts/builder.gd" id="2_builder"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://scenes/objects/portal.tscn" id="6_portal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/npc.tscn" id="7_npc"]
+[ext_resource type="Script" path="res://scripts/visual/sky.gd" id="8_sky"]
+[ext_resource type="Script" path="res://scripts/visual/clouds.gd" id="9_clouds"]
+[ext_resource type="Script" path="res://scripts/visual/mountain_range.gd" id="10_mountains"]
+[ext_resource type="Script" path="res://scripts/visual/hills.gd" id="11_hills"]
+[ext_resource type="Script" path="res://scripts/objects/building.gd" id="12_building"]
+[ext_resource type="PackedScene" path="res://scenes/objects/house_object.tscn" id="13_object"]
+[ext_resource type="Script" path="res://scripts/objects/decor.gd" id="14_decor"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_info"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08, 0.06, 0.05, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="BuildArea" type="Node2D"]
+script = ExtResource("1_area")
+
+[node name="SkyLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Sky" type="Control" parent="SkyLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_sky")
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.1, 1)
+repeat_size = Vector2(1400, 0)
+autoscroll = Vector2(-5, 0)
+repeat_times = 5
+
+[node name="CloudField" type="Node2D" parent="Clouds"]
+position = Vector2(0, 1600)
+script = ExtResource("9_clouds")
+count = 12
+top_y = -1100.0
+bottom_y = -260.0
+
+[node name="FarMountains" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.15, 1)
+
+[node name="Range" type="Node2D" parent="FarMountains"]
+position = Vector2(0, 1600)
+script = ExtResource("10_mountains")
+to_x = 1800.0
+height = 170.0
+color = Color(0.58, 0.68, 0.84, 1)
+seed_value = 21
+
+[node name="Hills" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.45, 1)
+
+[node name="Forest" type="Node2D" parent="Hills"]
+position = Vector2(0, 1600)
+script = ExtResource("11_hills")
+to_x = 3200.0
+height = 52.0
+
+[node name="Back" type="TileMapLayer" parent="."]
+modulate = Color(0.62, 0.62, 0.7, 1)
+
+[node name="Front" type="TileMapLayer" parent="."]
+
+[node name="Warehouse" type="Node2D" parent="."]
+position = Vector2(312, 1600)
+script = ExtResource("12_building")
+size = Vector2(128, 72)
+wall_color = Color(0.62, 0.28, 0.22, 1)
+roof_color = Color(0.32, 0.3, 0.32, 1)
+sign_text = "블록 창고"
+style = 4
+
+[node name="WarehouseDoor" parent="." instance=ExtResource("13_object")]
+position = Vector2(312, 1600)
+prompt = "블록 창고 열기"
+kind = 4
+
+[node name="Crates" type="Node2D" parent="."]
+position = Vector2(386, 1600)
+script = ExtResource("14_decor")
+kind = 15
+
+[node name="Barrel" type="Node2D" parent="."]
+position = Vector2(232, 1600)
+script = ExtResource("14_decor")
+kind = 3
+
+[node name="ExitSign" parent="." instance=ExtResource("6_portal")]
+position = Vector2(72, 1600)
+prompt = "마을로 돌아가기"
+style = 2
+label_text = "마을로"
+target_scene = "res://scenes/village.tscn"
+target_spawn = "build"
+
+[node name="Merchant" parent="." instance=ExtResource("7_npc")]
+position = Vector2(184, 1600)
+prompt = "건축 자재 사기"
+npc_name = "자재 상인"
+lines = PackedStringArray("어서 오세요, 건축 부지에 오신 걸 환영해요!", "벽돌, 목재, 유리, 지붕, 색 블록까지 뭐든 있답니다. 원하는 건 뭐든 지어 보세요!", "F로 하늘을 날고, X로 앞 층과 뒤 층(배경벽)을 바꿀 수 있어요. 부순 블록은 그대로 돌려드려요.", "옆 블록 창고에는 남는 블록을 맡겨 둘 수 있어요. 설비 칸에서 용광로를 사서 원하는 곳에 설치해 보세요. 블록과 석탄을 넣고 구우면, 여기서는 팔지 않는 특별한 블록이 나온답니다!")
+opens_build_shop = true
+shirt_color = Color(0.3, 0.5, 0.7, 1)
+hair_color = Color(0.35, 0.22, 0.12, 1)
+headwear = 2
+apron = true
+accessory_color = Color(0.85, 0.7, 0.35, 1)
+facing = -1.0
+
+[node name="Builder" type="Node2D" parent="." node_paths=PackedStringArray("area")]
+script = ExtResource("2_builder")
+area = NodePath("..")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="entrance" type="Marker2D" parent="Spawns"]
+position = Vector2(128, 1592)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(128, 1592)
+
+[node name="InfoLayer" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="InfoPanel" type="PanelContainer" parent="InfoLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
+offset_top = 74.0
+offset_right = 330.0
+offset_bottom = 106.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_info")
+
+[node name="BuildInfo" type="Label" parent="InfoLayer/InfoPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]

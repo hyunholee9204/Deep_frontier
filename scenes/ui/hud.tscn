@@ -1,0 +1,450 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/shop_panel.gd" id="2_shop"]
+[ext_resource type="Script" path="res://scripts/ui/inventory_panel.gd" id="3_inventory"]
+[ext_resource type="Script" path="res://scripts/ui/crafting_panel.gd" id="4_crafting"]
+[ext_resource type="Script" path="res://scripts/objects/character_look.gd" id="5_look"]
+[ext_resource type="Script" path="res://scripts/ui/repair_panel.gd" id="6_repair"]
+[ext_resource type="Script" path="res://scripts/ui/storage_panel.gd" id="7_storage"]
+[ext_resource type="Script" path="res://scripts/ui/minimap.gd" id="8_minimap"]
+[ext_resource type="Script" path="res://scripts/ui/mine_panel.gd" id="9_mine"]
+[ext_resource type="Script" path="res://scripts/ui/build_shop_panel.gd" id="10_buildshop"]
+[ext_resource type="Script" path="res://scripts/ui/palette_panel.gd" id="11_palette"]
+[ext_resource type="Script" path="res://scripts/ui/furnace_panel.gd" id="12_furnace"]
+[ext_resource type="Script" path="res://scripts/ui/block_storage_panel.gd" id="13_blockstore"]
+[ext_resource type="Script" path="res://scripts/ui/dungeon_panel.gd" id="14_dungeon"]
+[ext_resource type="Script" path="res://scripts/ui/status_card.gd" id="15_status"]
+[ext_resource type="Script" path="res://scripts/ui/sleep_panel.gd" id="16_sleep"]
+[ext_resource type="Script" path="res://scripts/ui/enchant_panel.gd" id="17_enchant"]
+[ext_resource type="Script" path="res://scripts/ui/restore_panel.gd" id="18_restore"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preview"]
+bg_color = Color(0.5, 0.72, 0.9, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.32, 0.18, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.06, 0.05, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="StatusPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+script = ExtResource("15_status")
+
+[node name="Minimap" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -184.0
+offset_top = 10.0
+offset_right = -16.0
+offset_bottom = 200.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("8_minimap")
+
+[node name="HotbarRoot" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -104.0
+offset_right = 310.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="SelectedName" type="Label" parent="HotbarRoot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Hotbar" type="HBoxContainer" parent="HotbarRoot"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Toast" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 24.0
+offset_right = 250.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+
+[node name="ToastLabel" type="Label" parent="Toast"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="InventoryPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -330.0
+offset_right = 450.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_inventory")
+
+[node name="VBox" type="VBoxContainer" parent="InventoryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="InventoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+text = "인벤토리"
+horizontal_alignment = 1
+
+[node name="Main" type="HBoxContainer" parent="InventoryPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Equip" type="VBoxContainer" parent="InventoryPanel/VBox/Main"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EquipRow" type="HBoxContainer" parent="InventoryPanel/VBox/Main/Equip"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EquipColumn" type="VBoxContainer" parent="InventoryPanel/VBox/Main/Equip/EquipRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PreviewFrame" type="PanelContainer" parent="InventoryPanel/VBox/Main/Equip/EquipRow"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview")
+
+[node name="CharPreview" type="Control" parent="InventoryPanel/VBox/Main/Equip/EquipRow/PreviewFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PreviewLook" type="Node2D" parent="InventoryPanel/VBox/Main/Equip/EquipRow/PreviewFrame/CharPreview"]
+unique_name_in_owner = true
+script = ExtResource("5_look")
+
+[node name="DefenseLabel" type="Label" parent="InventoryPanel/VBox/Main/Equip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "방어력  0"
+horizontal_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="InventoryPanel/VBox/Main"]
+layout_mode = 2
+
+[node name="InventoryGrid" type="GridContainer" parent="InventoryPanel/VBox/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 10
+
+[node name="InventoryInfo" type="Label" parent="InventoryPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseHint" type="Label" parent="InventoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.6, 0.52, 1)
+theme_override_font_sizes/font_size = 13
+text = "C : 제작      Tab / Esc : 닫기"
+horizontal_alignment = 2
+
+[node name="CraftingPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_crafting")
+
+[node name="PromptLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="DialogueBox" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.12
+anchor_top = 1.0
+anchor_right = 0.88
+anchor_bottom = 1.0
+offset_top = -220.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="DialogueBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="DialogueBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "이름"
+
+[node name="TextLabel" type="Label" parent="DialogueBox/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 21
+text = "대사"
+autowrap_mode = 3
+
+[node name="HintLabel" type="Label" parent="DialogueBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.65, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = "E / Space / 클릭 : 다음      Esc : 닫기"
+horizontal_alignment = 2
+
+[node name="ShopPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_shop")
+
+[node name="RepairPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_repair")
+
+[node name="StoragePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -300.0
+offset_right = 420.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_storage")
+
+[node name="VBox" type="VBoxContainer" parent="StoragePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="StoragePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 26
+text = "창고"
+horizontal_alignment = 1
+
+[node name="Main" type="HBoxContainer" parent="StoragePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Bag" type="VBoxContainer" parent="StoragePanel/VBox/Main"]
+layout_mode = 2
+
+[node name="BagTitle" type="Label" parent="StoragePanel/VBox/Main/Bag"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.8, 0.7, 1)
+text = "가방"
+horizontal_alignment = 1
+
+[node name="BagGrid" type="GridContainer" parent="StoragePanel/VBox/Main/Bag"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 6
+
+[node name="Arrow" type="Label" parent="StoragePanel/VBox/Main"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.6, 0.45, 1)
+theme_override_font_sizes/font_size = 28
+text = "⇄"
+vertical_alignment = 1
+
+[node name="Store" type="VBoxContainer" parent="StoragePanel/VBox/Main"]
+layout_mode = 2
+
+[node name="StoreTitle" type="Label" parent="StoragePanel/VBox/Main/Store"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.8, 0.7, 1)
+text = "창고"
+horizontal_alignment = 1
+
+[node name="StorageGrid" type="GridContainer" parent="StoragePanel/VBox/Main/Store"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 6
+
+[node name="StorageInfo" type="Label" parent="StoragePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="BottomRow" type="HBoxContainer" parent="StoragePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="StoreAllButton" type="Button" parent="StoragePanel/VBox/BottomRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "재료 모두 넣기"
+
+[node name="StorageCloseButton" type="Button" parent="StoragePanel/VBox/BottomRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "닫기 (Esc)"
+
+[node name="MinePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_mine")
+
+[node name="BuildShopPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("10_buildshop")
+
+[node name="PalettePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("11_palette")
+
+[node name="FurnacePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("12_furnace")
+
+[node name="BlockStoragePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("13_blockstore")
+
+[node name="DungeonPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("14_dungeon")
+
+[node name="SleepPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("16_sleep")
+
+[node name="EnchantPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("17_enchant")
+
+[node name="RestorePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("18_restore")

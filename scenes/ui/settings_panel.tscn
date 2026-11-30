@@ -1,0 +1,233 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="1_settings"]
+[ext_resource type="Script" path="res://scripts/ui/ornament.gd" id="2_ornament"]
+
+[node name="SettingsPanel" type="PanelContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -325.0
+offset_right = 420.0
+offset_bottom = 325.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 32
+text = "설정"
+horizontal_alignment = 1
+
+[node name="Ornament" type="Control" parent="VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+script = ExtResource("2_ornament")
+
+[node name="Columns" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Left" type="VBoxContainer" parent="VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="DisplayHeader" type="Label" parent="VBox/Columns/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 0.35, 1)
+theme_override_font_sizes/font_size = 16
+text = "화면"
+
+[node name="FullscreenRow" type="HBoxContainer" parent="VBox/Columns/Left"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/Columns/Left/FullscreenRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "전체 화면"
+
+[node name="FullscreenToggle" type="Button" parent="VBox/Columns/Left/FullscreenRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+toggle_mode = true
+text = "꺼짐"
+
+[node name="WindowRow" type="HBoxContainer" parent="VBox/Columns/Left"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/Columns/Left/WindowRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "창 크기"
+
+[node name="WindowOption" type="OptionButton" parent="VBox/Columns/Left/WindowRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+
+[node name="EmbedNote" type="Label" parent="VBox/Columns/Left"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.65, 0.4, 1)
+theme_override_font_sizes/font_size = 13
+text = "※ 지금은 Godot 에디터 안(게임 탭)에서 실행 중이라 전체 화면 · 창 크기 설정이 적용되지 않아요. 에디터의 게임 임베드를 끄거나 게임을 따로 실행하면 적용됩니다."
+autowrap_mode = 3
+
+[node name="SoundHeader" type="Label" parent="VBox/Columns/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 0.35, 1)
+theme_override_font_sizes/font_size = 16
+text = "소리"
+
+[node name="VolumeRow" type="HBoxContainer" parent="VBox/Columns/Left"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBox/Columns/Left/VolumeRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "전체 음량"
+
+[node name="VolumeSlider" type="HSlider" parent="VBox/Columns/Left/VolumeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+value = 80.0
+
+[node name="VolumeValue" type="Label" parent="VBox/Columns/Left/VolumeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+text = "80"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="VBox/Columns/Left"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBox/Columns/Left/MusicRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "배경음악"
+
+[node name="MusicSlider" type="HSlider" parent="VBox/Columns/Left/MusicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+value = 70.0
+
+[node name="MusicValue" type="Label" parent="VBox/Columns/Left/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+text = "70"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="VBox/Columns/Left"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBox/Columns/Left/SfxRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "효과음"
+
+[node name="SfxSlider" type="HSlider" parent="VBox/Columns/Left/SfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+value = 80.0
+
+[node name="SfxValue" type="Label" parent="VBox/Columns/Left/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+text = "80"
+horizontal_alignment = 2
+
+[node name="UiHeader" type="Label" parent="VBox/Columns/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 0.35, 1)
+theme_override_font_sizes/font_size = 16
+text = "인터페이스"
+
+[node name="HotbarRow" type="HBoxContainer" parent="VBox/Columns/Left"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="VBox/Columns/Left/HotbarRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "단축키 칸 크기"
+
+[node name="HotbarSlider" type="HSlider" parent="VBox/Columns/Left/HotbarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 1.0
+max_value = 10.0
+step = 1.0
+value = 5.0
+
+[node name="HotbarValue" type="Label" parent="VBox/Columns/Left/HotbarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+text = "5"
+horizontal_alignment = 2
+
+[node name="VSeparator" type="VSeparator" parent="VBox/Columns"]
+layout_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="VBox/Columns"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ControlsHeader" type="Label" parent="VBox/Columns/Right"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 0.35, 1)
+theme_override_font_sizes/font_size = 16
+text = "조작법"
+
+[node name="ControlsList" type="VBoxContainer" parent="VBox/Columns/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Spacer" type="Control" parent="VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "돌아가기"

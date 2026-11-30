@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mine.gd" id="1_mine"]
+[ext_resource type="Script" path="res://scripts/world.gd" id="2_world"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/miner.gd" id="4_miner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6_pause"]
+[ext_resource type="PackedScene" path="res://scenes/objects/portal.tscn" id="7_portal"]
+
+[node name="Mine" type="Node2D"]
+script = ExtResource("1_mine")
+
+[node name="CaveBackground" type="ColorRect" parent="."]
+mouse_filter = 2
+color = Color(0.17, 0.12, 0.09, 1)
+
+[node name="World" type="TileMapLayer" parent="."]
+script = ExtResource("2_world")
+
+[node name="ExitSign" parent="." instance=ExtResource("7_portal")]
+prompt = "마을로 돌아가기"
+style = 2
+label_text = "마을로"
+target_scene = "res://scenes/village.tscn"
+target_spawn = "mine_entrance"
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+
+[node name="Miner" type="Node2D" parent="." node_paths=PackedStringArray("world", "player")]
+z_index = 10
+script = ExtResource("4_miner")
+world = NodePath("../World")
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_pause")]

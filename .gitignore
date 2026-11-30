@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# 배경음악 파일 (저작권 문제로 저장소에 올리지 않음, 안내 파일 README.txt 만 올림)
+audio/music/*.mp3
+audio/music/*.ogg
+audio/music/*.wav
+audio/music/*.import

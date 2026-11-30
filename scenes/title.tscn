@@ -1,0 +1,365 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/title.gd" id="1_title"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="2_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/slot_panel.tscn" id="3_slots"]
+[ext_resource type="Script" path="res://scripts/visual/sky.gd" id="4_sky"]
+[ext_resource type="Script" path="res://scripts/visual/stars.gd" id="5_stars"]
+[ext_resource type="Script" path="res://scripts/visual/title_backdrop.gd" id="6_backdrop"]
+[ext_resource type="Script" path="res://scripts/visual/mountain_range.gd" id="7_mountains"]
+[ext_resource type="Script" path="res://scripts/visual/hills.gd" id="8_hills"]
+[ext_resource type="Script" path="res://scripts/visual/ground_detail.gd" id="9_ground"]
+[ext_resource type="Script" path="res://scripts/objects/building.gd" id="10_building"]
+[ext_resource type="Script" path="res://scripts/objects/decor.gd" id="11_decor"]
+[ext_resource type="Script" path="res://scripts/ui/emblem.gd" id="12_emblem"]
+[ext_resource type="Script" path="res://scripts/ui/ornament.gd" id="13_ornament"]
+
+[sub_resource type="Gradient" id="Gradient_fireflies"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0.95, 1, 0.55, 0, 0.95, 1, 0.55, 1, 1, 0.9, 0.45, 1, 1, 0.85, 0.4, 0)
+
+[sub_resource type="Gradient" id="Gradient_vignette"]
+offsets = PackedFloat32Array(0.5, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.03, 0.02, 0.05, 0.55)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vignette"]
+gradient = SubResource("Gradient_vignette")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.45)
+fill_to = Vector2(1.05, 0.45)
+
+[node name="Title" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="SkyLayer" type="CanvasLayer" parent="."]
+layer = -3
+
+[node name="Sky" type="Control" parent="SkyLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_sky")
+top_color = Color(0.06, 0.07, 0.19, 1)
+horizon_color = Color(0.97, 0.58, 0.42, 1)
+sun_color = Color(1, 0.62, 0.32, 1)
+glow_color = Color(1, 0.55, 0.3, 0.06)
+sun_radius = 46.0
+sun_position = Vector2(0.24, 0.74)
+
+[node name="Stars" type="Control" parent="SkyLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_stars")
+
+[node name="BackdropLayer" type="CanvasLayer" parent="."]
+layer = -2
+offset = Vector2(640, 606)
+scale = Vector2(3, 3)
+
+[node name="Backdrop" type="Node2D" parent="BackdropLayer"]
+script = ExtResource("6_backdrop")
+
+[node name="Far" type="Node2D" parent="BackdropLayer/Backdrop"]
+script = ExtResource("7_mountains")
+from_x = -400.0
+to_x = 400.0
+height = 125.0
+color = Color(0.45, 0.36, 0.56, 1)
+fog_color = Color(0.97, 0.58, 0.42, 1)
+snow_color = Color(1, 0.82, 0.8, 0.85)
+seed_value = 4
+frequency = 1.2
+
+[node name="Mid" type="Node2D" parent="BackdropLayer/Backdrop"]
+script = ExtResource("7_mountains")
+from_x = -400.0
+to_x = 400.0
+height = 82.0
+color = Color(0.3, 0.25, 0.4, 1)
+fog_color = Color(0.85, 0.48, 0.42, 1)
+snow = false
+seed_value = 9
+frequency = 1.7
+
+[node name="Hills" type="Node2D" parent="BackdropLayer/Backdrop"]
+script = ExtResource("8_hills")
+from_x = -400.0
+to_x = 400.0
+height = 36.0
+hill_color = Color(0.17, 0.18, 0.27, 1)
+tree_color = Color(0.11, 0.12, 0.2, 1)
+
+[node name="Village" type="Node2D" parent="BackdropLayer/Backdrop"]
+modulate = Color(0.6, 0.53, 0.7, 1)
+
+[node name="Dirt" type="Polygon2D" parent="BackdropLayer/Backdrop/Village"]
+color = Color(0.45, 0.3, 0.18, 1)
+polygon = PackedVector2Array(-420, 0, 420, 0, 420, 60, -420, 60)
+
+[node name="GroundDetail" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(-420, 0)
+script = ExtResource("9_ground")
+width = 840.0
+path_from = 280.0
+path_to = 560.0
+
+[node name="Cart" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(-212, 0)
+script = ExtResource("11_decor")
+kind = 17
+
+[node name="House" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(-150, 0)
+script = ExtResource("10_building")
+size = Vector2(84, 58)
+wall_color = Color(0.9, 0.84, 0.7, 1)
+roof_color = Color(0.3, 0.4, 0.62, 1)
+has_chimney = true
+
+[node name="Tree1" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(-88, 0)
+script = ExtResource("11_decor")
+
+[node name="Flowers1" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(-58, 0)
+script = ExtResource("11_decor")
+kind = 13
+
+[node name="Bench" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(-8, 0)
+script = ExtResource("11_decor")
+kind = 14
+
+[node name="Fence" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(46, 0)
+script = ExtResource("11_decor")
+kind = 4
+
+[node name="Bush" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(88, 0)
+script = ExtResource("11_decor")
+kind = 12
+
+[node name="Smithy" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(160, 0)
+script = ExtResource("10_building")
+size = Vector2(96, 62)
+wall_color = Color(0.6, 0.58, 0.56, 1)
+roof_color = Color(0.45, 0.2, 0.16, 1)
+has_chimney = true
+style = 2
+
+[node name="Pine" type="Node2D" parent="BackdropLayer/Backdrop/Village"]
+position = Vector2(225, 0)
+script = ExtResource("11_decor")
+kind = 19
+
+[node name="Lights" type="Node2D" parent="BackdropLayer/Backdrop"]
+
+[node name="Lamp1" type="Node2D" parent="BackdropLayer/Backdrop/Lights"]
+position = Vector2(-108, 0)
+script = ExtResource("11_decor")
+kind = 1
+
+[node name="Lamp2" type="Node2D" parent="BackdropLayer/Backdrop/Lights"]
+position = Vector2(108, 0)
+script = ExtResource("11_decor")
+kind = 1
+
+[node name="Fireflies" type="CPUParticles2D" parent="BackdropLayer/Backdrop"]
+position = Vector2(0, -16)
+amount = 28
+lifetime = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(210, 14)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -1.5)
+initial_velocity_min = 1.5
+initial_velocity_max = 5.0
+color_ramp = SubResource("Gradient_fireflies")
+
+[node name="Vignette" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_vignette")
+expand_mode = 1
+
+[node name="Menu" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -322.0
+offset_right = 320.0
+offset_bottom = 262.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Emblem" type="Control" parent="Menu"]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+script = ExtResource("12_emblem")
+draw_scale = 1.3
+
+[node name="TitleLabel" type="Label" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.35, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.02, 0.05, 0.6)
+theme_override_colors/font_outline_color = Color(0.25, 0.1, 0.02, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 18
+theme_override_constants/shadow_outline_size = 20
+theme_override_font_sizes/font_size = 100
+text = "딥 프런티어"
+vertical_alignment = 1
+horizontal_alignment = 1
+
+[node name="SubtitleRow" type="HBoxContainer" parent="Menu"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LeftLine" type="Control" parent="Menu/SubtitleRow"]
+custom_minimum_size = Vector2(90, 14)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("13_ornament")
+line_only = true
+fade_direction = -1
+
+[node name="Subtitle" type="Label" parent="Menu/SubtitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.9, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.04, 0.04, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "광산 마을 이야기"
+
+[node name="RightLine" type="Control" parent="Menu/SubtitleRow"]
+custom_minimum_size = Vector2(90, 14)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("13_ornament")
+line_only = true
+fade_direction = 1
+
+[node name="Spacer" type="Control" parent="Menu"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "이어하기"
+
+[node name="NewGameButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "새 게임"
+
+[node name="LoadButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "불러오기"
+
+[node name="SettingsButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "설정"
+
+[node name="QuitButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "종료"
+
+[node name="Version" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -40.0
+offset_right = -18.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.85, 0.75, 0.65, 0.8)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "v0.5  얼리 액세스"
+horizontal_alignment = 2
+
+[node name="Dim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.01, 0.04, 0.5)
+
+[node name="SettingsPanel" parent="." instance=ExtResource("2_settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="SlotPanel" parent="." instance=ExtResource("3_slots")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
